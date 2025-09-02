@@ -1,0 +1,54 @@
+<!-- Testing.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Testing - Facial Recognition</title>
+    <link rel="stylesheet" href="TestingUI.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Facial Recognition Testing</h1>
+            <p class="subtitle">Recognize a face from the model</p>
+        </header>
+
+        <!-- Testing Section -->
+        <div class="section">
+            <h2><span class="icon">🧪</span> Test a Face</h2>
+
+            <div class="form-group">
+                <label>Test Image:</label>
+                <input type="file" id="testImage" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>Or use live camera:</label>
+                <video id="testingVideo" autoplay style="display: none;"></video>
+                <canvas id="testingCanvas" style="display: none;"></canvas>
+                <div class="controls">
+                    <button class="btn" onclick="startTestingCamera()">Start Live Recognition</button>
+                    <button class="btn" onclick="captureTestImage()">Capture & Test</button>
+                    <button class="btn" onclick="stopTestingCamera()">Stop Camera</button>
+                </div>
+            </div>
+
+            <button class="btn" onclick="testRecognition()">🔍 Test Recognition</button>
+            <div id="testingStatus" class="status"></div>
+
+            <div class="recognition-result" id="recognitionResult" style="display: none;">
+                <h3>Result:</h3>
+                <div id="resultName" style="font-size: 1.5em;"></div>
+                <div id="resultConfidence"></div>
+                <div class="confidence-meter">
+                    <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <a href="TrainingUI.html">Back to Training Page</a>
+    </div>
+
+    <script src="TestingUI.js"></script> <!-- move JS logic here -->
+</body>
+</html>
